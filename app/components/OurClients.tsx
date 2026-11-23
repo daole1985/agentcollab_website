@@ -153,8 +153,8 @@ export default function OurClients() {
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                Success Stories to{" "}
-                <span className="font-serif-italic">Inspire</span>
+                <span className="font-serif-italic">Success</span> Stories to
+                Inspire
               </span>
             </h2>
           </div>

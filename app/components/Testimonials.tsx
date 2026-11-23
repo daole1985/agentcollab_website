@@ -99,8 +99,8 @@ export default function Testimonials() {
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                Trusted by{" "}
-                <span className="font-serif-italic">Visionaries</span>
+                <span className="font-serif-italic">Trusted</span> by
+                Visionaries
               </span>
             </h2>
           </div>

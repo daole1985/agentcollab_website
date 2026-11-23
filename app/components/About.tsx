@@ -19,18 +19,18 @@ export default function About() {
             {/* Quote */}
             <div>
               <h2 className="mt-8 tracking-[-0.03em] leading-[1.25] text-[rgb(184_199_217_/_50%)] text-2xl md:text-[32px] md:leading-[1.25]">
-                We develop self‑driving{" "}
+                We develop{" "}
                 <span className="font-serif-italic text-[#d5dbe6]">
-                  AI agents
+                  self‑driving AI agents
                 </span>{" "}
                 that perceive, act, and continuously fine‑tune your business
                 processes in{" "}
                 <span className="font-serif-italic text-[#d5dbe6]">
                   real time
                 </span>
-                , transforming complex operations into intelligent,{" "}
+                , transforming complex operations into{" "}
                 <span className="font-serif-italic text-[#d5dbe6]">
-                  scalable automation
+                  intelligent, scalable automation
                 </span>
                 .
               </h2>

@@ -28,7 +28,7 @@ export default function WhyChooseUs() {
   return (
     <section className="section-glow overflow-hidden py-16 lg:py-24">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
-        <FadeInUp className="max-w-xl mx-auto text-center flex flex-col gap-2.5">
+        <FadeInUp className="max-w-2xl mx-auto text-center flex flex-col gap-2.5">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <GitCompare className="h-3.5 w-3.5" />
@@ -38,8 +38,8 @@ export default function WhyChooseUs() {
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                Why Choose Us{" "}
-                <span className="font-serif-italic">Over Others</span>
+                Why Choose <span className="font-serif-italic">Us</span> Over
+                Others
               </span>
             </h2>
           </div>
