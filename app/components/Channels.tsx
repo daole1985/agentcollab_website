@@ -7,6 +7,7 @@ import { motion } from "motion/react";
 import FadeInUp from "./animations/FadeInUp";
 
 const channels = [
+  { name: "Website", type: "website", image: "/images/channel/website.svg" },
   {
     name: "Messenger",
     type: "messenger",
@@ -28,7 +29,6 @@ const channels = [
     type: "telegram",
     image: "/images/channel/telegram.svg",
   },
-  { name: "TikTok", type: "tiktok", image: "/images/channel/tiktok.svg" },
   { name: "Zalo", type: "zalo", image: "/images/channel/zalo.svg" },
 ];
 
