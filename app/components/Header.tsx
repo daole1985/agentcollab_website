@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Sparkles, Menu, X } from "lucide-react";
+import { Sparkles, Menu, X, Globe, ChevronDown, Check } from "lucide-react";
 import GlassButton from "./GlassButton";
 import GlowButton from "./GlowButton";
 import { usePathname, useRouter } from "next/navigation";
@@ -47,6 +47,58 @@ export default function Navbar() {
     };
   }, []);
 
+  // Language
+  const languages = [
+    { code: "EN", label: "English" },
+    { code: "VI", label: "Vietnamese" },
+    { code: "FR", label: "Français" },
+  ];
+  const [language, setLanguage] = useState("EN");
+  const [openLanguage, setOpenLanguage] = useState(false);
+  const [canHover, setCanHover] = useState(false);
+  const languageRef = useRef<HTMLDivElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+    const updateCanHover = () => {
+      setCanHover((prev) => {
+        if (prev !== mediaQuery.matches) {
+          setOpenLanguage(false);
+        }
+        return mediaQuery.matches;
+      });
+    };
+
+    updateCanHover();
+    mediaQuery.addEventListener("change", updateCanHover);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateCanHover);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event: PointerEvent | TouchEvent) => {
+      if (
+        languageRef.current &&
+        !languageRef.current.contains(event.target as Node)
+      ) {
+        setOpenLanguage(false); // Đóng popup
+      }
+    };
+
+    document.addEventListener("pointerdown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+    };
+  }, []);
+
+  // handle scroll header
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
@@ -172,6 +224,62 @@ export default function Navbar() {
 
               <div className="flex items-center gap-3">
                 <div className="hidden lg:flex items-center gap-3">
+                  {/* Language Selector */}
+                  <div
+                    ref={languageRef}
+                    className="w-14 shrink-0 relative text-xs"
+                    onMouseEnter={() => {
+                      if (canHover) setOpenLanguage(true);
+                    }}
+                    onMouseLeave={() => {
+                      if (canHover) setOpenLanguage(false);
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!canHover) setOpenLanguage((prev) => !prev);
+                      }}
+                      className="w-full flex h-5 items-center justify-end gap-1 font-medium text-white"
+                    >
+                      <Globe className="h-4 w-4" />
+                      <span>{language}</span>
+
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          !canHover && openLanguage ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {openLanguage && (
+                      <div className="absolute right-0 top-5 z-20 pt-[10px]">
+                        <div
+                          ref={popupRef}
+                          className="w-36 p-2 overflow-hidden rounded-2xl border border-solid border-[#4078a820] bg-[#04070d] shadow-[rgba(166,218,255,0.15)_0px_1px_1px_0px_inset] flex flex-col gap-1"
+                        >
+                          {languages.map((item) => {
+                            const active = item.code === language;
+
+                            return (
+                              <button
+                                key={item.code}
+                                type="button"
+                                onClick={() => {
+                                  setLanguage(item.code);
+                                  setOpenLanguage(false);
+                                }}
+                                className={`flex w-full items-center justify-between rounded-xl px-3 py-1 transition ${active ? "backdrop-blur-[5px] border border-[rgba(216,231,242,0.1)] bg-[linear-gradient(180deg,#10131c_0%,rgba(255,255,255,0.07)_100%)] shadow-[inset_0_-0.48px_0.48px_-1.25px_rgba(0,0,0,.68),inset_0_-1.83px_1.83px_-2.5px_rgba(0,0,0,.6),inset_0_-8px_8px_-3.75px_rgba(0,0,0,.24)]" : "hover:text-white"}`}
+                              >
+                                <span>{item.label}</span>
+
+                                {active && <Check className="h-4 w-4" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                   <GlassButton
                     href="https://cibot.agentcollab.ai/login"
                     target="_blank"
@@ -262,6 +370,60 @@ export default function Navbar() {
                     </button>
                   );
                 })}
+                {/* Language Selector */}
+                <div
+                  ref={languageRef}
+                  className="text-xs"
+                  onMouseEnter={() => {
+                    if (canHover) setOpenLanguage(true);
+                  }}
+                  onMouseLeave={() => {
+                    if (canHover) setOpenLanguage(false);
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!canHover) setOpenLanguage((prev) => !prev);
+                    }}
+                    className="mx-auto flex items-center gap-1 px-4 py-2.5 font-medium text-white"
+                  >
+                    <Globe className="h-4 w-4" />
+                    <span>{language}</span>
+
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform duration-200 ${
+                        !canHover && openLanguage ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {openLanguage && (
+                    <div
+                      ref={popupRef}
+                      className="w-36 p-2 overflow-hidden rounded-2xl border border-solid border-[#4078a820] bg-[#04070d] shadow-[rgba(166,218,255,0.15)_0px_1px_1px_0px_inset] flex flex-col gap-1"
+                    >
+                      {languages.map((item) => {
+                        const active = item.code === language;
+
+                        return (
+                          <button
+                            key={item.code}
+                            type="button"
+                            onClick={() => {
+                              setLanguage(item.code);
+                              setOpenLanguage(false);
+                            }}
+                            className={`flex w-full items-center justify-between rounded-xl px-3 py-1 transition ${active ? "backdrop-blur-[5px] border border-[rgba(216,231,242,0.1)] bg-[linear-gradient(180deg,#10131c_0%,rgba(255,255,255,0.07)_100%)] shadow-[inset_0_-0.48px_0.48px_-1.25px_rgba(0,0,0,.68),inset_0_-1.83px_1.83px_-2.5px_rgba(0,0,0,.6),inset_0_-8px_8px_-3.75px_rgba(0,0,0,.24)]" : "hover:text-white"}`}
+                          >
+                            <span>{item.label}</span>
+
+                            {active && <Check className="h-4 w-4" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
                 <div className="pointer-events-none absolute bottom-[-249px] left-1/2 z-[4] h-[499px] w-[793px] -translate-x-1/2 -rotate-[13deg] flex-none rounded-[10px] opacity-[0.35] blur-[36px] bg-[radial-gradient(50%_50%_at_50%_50%,#d5dbe6_0%,rgba(166,218,255,0.4)_40%,rgba(4,7,13,0)_100%)]"></div>
               </motion.div>
             )}
