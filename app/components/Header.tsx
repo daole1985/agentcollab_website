@@ -13,6 +13,7 @@ const links = [
   { label: "About Us", id: "about" },
   { label: "Pricing", id: "pricing" },
   { label: "Affiliate", href: "/partners" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", id: "contact" },
 ];
 

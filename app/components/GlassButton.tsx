@@ -36,14 +36,14 @@ export default function GlassButton({
     "relative flex w-fit items-center justify-center gap-1.5 overflow-hidden rounded-lg",
     "text-sm font-medium px-5 py-2",
     "no-underline",
-    disabled
-      ? "opacity-50 select-none"
-      : "cursor-pointer hover:text-white hover:border-[rgba(216,231,242,0.18)] hover:brightness-125",
     "backdrop-blur-[5px]",
     "border border-[rgba(216,231,242,0.1)]",
     "bg-[linear-gradient(180deg,#10131c_0%,rgba(255,255,255,0.07)_100%)]",
     "shadow-[inset_0_-0.48px_0.48px_-1.25px_rgba(0,0,0,.68),inset_0_-1.83px_1.83px_-2.5px_rgba(0,0,0,.6),inset_0_-8px_8px_-3.75px_rgba(0,0,0,.24)]",
     "transition-all duration-300",
+    disabled
+      ? "opacity-50 select-none"
+      : "cursor-pointer hover:text-white hover:border-[rgba(216,231,242,0.18)] hover:brightness-125",
     className,
   );
 

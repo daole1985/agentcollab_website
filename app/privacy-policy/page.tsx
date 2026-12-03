@@ -3,7 +3,7 @@
 export default function PolicyPage() {
   return (
     <section className="section-glow overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-24">
-      <div className="max-w-[800px] mx-auto px-6 relative z-10">
+      <div className="max-w-[820px] mx-auto px-5 sm:px-6 relative z-10">
         <div className="mb-6">
           <h1 className="text-[36px] lg:text-[44px] leading-tight font-medium">
             Privacy Policy
