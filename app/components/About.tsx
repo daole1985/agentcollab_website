@@ -4,8 +4,11 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { Star } from "lucide-react";
 import FadeInUp from "./animations/FadeInUp";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 export default function About() {
+  const { t } = useLanguage();
+
   return (
     <section id="about" className="section-glow overflow-hidden py-16 lg:py-24">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10 flex flex-col items-center text-center">
@@ -13,38 +16,37 @@ export default function About() {
           <FadeInUp>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <Star className="h-3.5 w-3.5" />
-              LET'S ELEVATE YOUR PERFORMANCE
+              {t.about.badge}
             </div>
 
             {/* Quote */}
             <div>
               <h2 className="mt-8 tracking-[-0.03em] leading-[1.25] text-[rgb(184_199_217_/_50%)] text-2xl md:text-[32px] md:leading-[1.25]">
-                We develop{" "}
+                {t.about.quotePart1}{" "}
                 <span className="font-serif-italic text-[#d5dbe6]">
-                  self‑driving AI agents
+                  {t.about.quoteHighlight1}
                 </span>{" "}
-                that perceive, act, and continuously fine‑tune your business
-                processes in{" "}
+                {t.about.quotePart2}{" "}
                 <span className="font-serif-italic text-[#d5dbe6]">
-                  real time
+                  {t.about.quoteHighlight2}
                 </span>
-                , transforming complex operations into{" "}
+                {t.about.quotePart3}{" "}
                 <span className="font-serif-italic text-[#d5dbe6]">
-                  intelligent, scalable automation
+                  {t.about.quoteHighlight3}
                 </span>
-                .
+                {t.about.quotePart4}
               </h2>
             </div>
             <div className="mt-8 flex items-center justify-center gap-3">
               <Image
                 src="/images/ceo.png"
-                alt="Founder of agentcollab.ai"
+                alt={t.about.founder}
                 loading="lazy"
                 width={40}
                 height={40}
                 className="h-10 w-10 rounded-full border-2 border-white/15 object-cover"
               />
-              <span>Founder of agentcollab.ai</span>
+              <span>{t.about.founder}</span>
             </div>
           </FadeInUp>
 

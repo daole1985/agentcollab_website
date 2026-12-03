@@ -7,11 +7,13 @@ import { BookOpen, ChevronDown } from "lucide-react";
 import FadeInUp from "@/app/components/animations/FadeInUp";
 import GlowButton from "@/app/components/GlowButton";
 import { posts } from "./posts";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 const INITIAL_COUNT = 4;
 const LOAD_MORE_STEP = 6;
 
 export default function BlogClient() {
+  const { t } = useLanguage();
   const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
   const visiblePosts = posts.slice(0, visibleCount);
   const hasMore = visibleCount < posts.length;
@@ -26,17 +28,20 @@ export default function BlogClient() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <BookOpen className="h-3.5 w-3.5" />
-              BLOG
+              {t.blog.badge}
             </div>
           </div>
           <div>
             <h1 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                Latest News <span className="font-serif-italic">Articles</span>
+                {t.blog.titlePrefix}{" "}
+                <span className="font-serif-italic">
+                  {t.blog.titleHighlight}
+                </span>
               </span>
             </h1>
           </div>
-          <p>Explore AI Agent insights, trends, and real-world applications.</p>
+          <p>{t.blog.subtitle}</p>
         </FadeInUp>
 
         <div className="mt-10 lg:mt-14 w-full max-w-[1000px] mx-auto">
@@ -90,7 +95,7 @@ export default function BlogClient() {
                 }
                 endIcon={<ChevronDown size={18} />}
               >
-                Load More
+                {t.blog.loadMore}
               </GlowButton>
             </div>
           )}

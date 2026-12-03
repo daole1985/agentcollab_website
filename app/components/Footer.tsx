@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronUp } from "lucide-react";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
   // Back to top
   const [isVisible, setIsVisible] = useState(false);
   useEffect(() => {
@@ -51,7 +53,7 @@ export default function Footer() {
                   <path d="m14 85.8v-39h-13.2v-15.2h13.1v-11.3c0-13 8-20.1 19.6-20.1q1.5 0 2.9 0 1.5 0 3 0.1 1.4 0.1 2.9 0.2 1.5 0.1 2.9 0.3v13.6h-8c-6.4 0-7.6 3-7.6 7.4v9.7h15.1l-2 15.2h-13v39.1z"></path>
                 </svg>
                 <span className="flex items-center gap-0.5">
-                  Join now
+                  {t.footer.joinNow}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 20 20"
@@ -74,11 +76,10 @@ export default function Footer() {
           {/* Bottom row */}
           <div className="mt-8 flex flex-col lg:flex-row items-start justify-between gap-4">
             <div>
-              <p>© 2026 Agentcollab. All rights reserved.</p>
+              <p>{t.footer.copyright}</p>
               <p className="mt-1 text-xs leading-relaxed opacity-70">
-                Business Registration Certificate: No. 0311782776
-                <br className="hidden lg:block" /> issued by Ho Chi Minh
-                Business Registration Office on 12/05/2012
+                {t.footer.certificateLine1}
+                <br className="hidden lg:block" /> {t.footer.certificateLine2}
               </p>
             </div>
             <div className="flex flex-col sm:flex-row lg:justify-center gap-x-4 gap-y-2 md:gap-6 mb-1">
@@ -86,19 +87,19 @@ export default function Footer() {
                 className="transition-colors duration-200 whitespace-nowrap"
                 href="/terms-and-conditions"
               >
-                Terms and Conditions
+                {t.footer.terms}
               </Link>
               <Link
                 className="transition-colors duration-200 whitespace-nowrap"
                 href="/privacy-policy"
               >
-                Privacy Policy
+                {t.footer.privacy}
               </Link>
               <Link
                 className="transition-colors duration-200 whitespace-nowrap"
                 href="/terms-of-delivery"
               >
-                Terms of Delivery
+                {t.footer.delivery}
               </Link>
             </div>
           </div>
@@ -109,7 +110,7 @@ export default function Footer() {
         className={`fixed bottom-28 right-2 z-50 group transition-opacity duration-300 ${
           isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
-        aria-label="Back to top"
+        aria-label={t.footer.backToTop}
       >
         <span className="w-10 h-10 flex items-center justify-center overflow-hidden bg-[#10131c] rounded-lg shadow-[rgba(207,231,255,0.2)_0px_1px_1px_0px_inset]">
           <ChevronUp className="w-5 h-5" />

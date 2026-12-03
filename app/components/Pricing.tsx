@@ -15,6 +15,7 @@ import {
 import GlowButton from "./GlowButton";
 import GlassButton from "./GlassButton";
 import FadeInUp, { fadeInUpVariant } from "./animations/FadeInUp";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 type Currency = "VND" | "USD" | "EUR";
 const currencies: Currency[] = ["USD", "EUR", "VND"];
@@ -199,6 +200,7 @@ const plans: Plan[] = [
 ];
 
 export default function Pricing() {
+  const { t } = useLanguage();
   const [billing, setBilling] = useState<Billing>("year");
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -424,11 +426,11 @@ export default function Pricing() {
         className="section-glow overflow-hidden py-16 lg:py-24"
       >
         <div className="max-w-[1280px] mx-auto px-5 sm:px-6 relative z-10">
-          <FadeInUp className="max-w-xl mx-auto text-center flex flex-col gap-2.5">
+          <FadeInUp className="max-w-3xl mx-auto text-center flex flex-col gap-2.5">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
                 <Tag className="h-3.5 w-3.5" />
-                Pricing
+                {t.pricing.badge}
                 {/* in
                 <div className="relative">
                   <button
@@ -473,20 +475,22 @@ export default function Pricing() {
                     </>
                   )}
                 </div> */}
-                <span className="text-[11px]">(Exclusive of VAT)</span>
+                <span className="text-[11px]">{t.pricing.vatNote}</span>
               </div>
             </div>
             <div>
               <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
                 <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                  <span className="font-serif-italic">Flexible</span> Plans for
-                  Everyone
+                  {t.pricing.titlePrefix}{" "}
+                  <span className="font-serif-italic">
+                    {t.pricing.titleHighlight}
+                  </span>
                 </span>
               </h2>
             </div>
             <p>
-              Choose a plan that fits your goals
-              <br className="sm:hidden" /> and scale as you grow
+              {t.pricing.subtitleLine1}
+              <br className="sm:hidden" /> {t.pricing.subtitleLine2}
             </p>
           </FadeInUp>
           <FadeInUp delay={0.2}>
@@ -504,14 +508,14 @@ export default function Pricing() {
                       billing === b ? "text-white" : ""
                     }`}
                   >
-                    {b === "month" ? "Monthly" : "Yearly"}
+                    {b === "month" ? t.pricing.monthly : t.pricing.yearly}
                     {b === "year" && (
                       <span
                         className={`ml-2 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                           billing === "year" ? "bg-[#10131c]" : "bg-[#04070d]"
                         }`}
                       >
-                        Save 10%
+                        {t.pricing.save} 10%
                       </span>
                     )}
                   </button>
@@ -535,6 +539,15 @@ export default function Pricing() {
           >
             {plans.map((p, i) => {
               const { price, original, hasDiscount } = getPriceInfo(p);
+              const planKey =
+                p.name === "Starter"
+                  ? "starter"
+                  : p.name === "Pro"
+                    ? "pro"
+                    : p.name === "Business"
+                      ? "business"
+                      : "enterprise";
+              const tPlan = t.pricing.plans[planKey];
 
               return (
                 <motion.div
@@ -553,12 +566,12 @@ export default function Pricing() {
                     />
                     <div className="flex items-center gap-2 mb-6">
                       <h3 className="text-xl font-semibold text-white">
-                        {p.name}
+                        {tPlan.name}
                       </h3>
                       {p.badge && (
                         <span className="flex items-center gap-2 px-2.5 py-0.5 bg-[#6f9bc5] rounded-2xl border border-solid border-[rgba(216,231,242,0.07)] shadow-[rgba(207,231,255,0.2)_0px_1px_1px_0px_inset] text-sm text-white">
                           <Flame size={14} />
-                          {p.badge}
+                          {t.pricing.popularBadge}
                         </span>
                       )}
                     </div>
@@ -569,7 +582,7 @@ export default function Pricing() {
                           className={`flex items-center ${hasAnyDiscount ? "h-[74px]" : ""}`}
                         >
                           <span className="text-4xl font-medium leading-none">
-                            {p.customLabel}
+                            {t.pricing.customLabel}
                           </span>
                         </div>
                       ) : price !== null && price !== undefined ? (
@@ -582,7 +595,7 @@ export default function Pricing() {
                                 {formatPrice(original)}
                               </span>
                               <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border border-[#4078a830] bg-[#10131c]/95">
-                                Save{" "}
+                                {t.pricing.save}{" "}
                                 {Math.round(
                                   ((original - price) / original) * 100,
                                 )}
@@ -595,13 +608,15 @@ export default function Pricing() {
                             <span className="text-4xl font-medium leading-none">
                               {formatPrice(price)}
                             </span>
-                            <span className="text-sm opacity-60">/month</span>
+                            <span className="text-sm opacity-60">
+                              {t.pricing.perMonth}
+                            </span>
                           </div>
                         </div>
                       ) : null}
                     </div>
                     <div className="mb-5 text-[10px] opacity-80 leading-[18px]">
-                      {p.description}
+                      {tPlan.description.replace(/<\/?p>/g, "")}
                     </div>
                     <div className="mb-6">
                       {p.badge ? (
@@ -619,7 +634,7 @@ export default function Pricing() {
                           onClick={!p.links ? scrollToContact : undefined}
                           endIcon={<ArrowUpRight size={18} />}
                         >
-                          {p.cta}
+                          {tPlan.cta}
                         </GlowButton>
                       ) : (
                         <div className="py-0.5">
@@ -638,7 +653,7 @@ export default function Pricing() {
                             onClick={!p.links ? scrollToContact : undefined}
                             endIcon={<ArrowUpRight size={18} />}
                           >
-                            {p.cta}
+                            {tPlan.cta}
                           </GlassButton>
                         </div>
                       )}
@@ -652,7 +667,7 @@ export default function Pricing() {
                     )}
 
                     <ul className="space-y-3 text-[15px] opacity-80">
-                      {p.features.map((f) => (
+                      {tPlan.features.map((f) => (
                         <li key={f} className="flex gap-2.5">
                           <Check
                             size={16}

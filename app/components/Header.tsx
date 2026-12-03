@@ -8,18 +8,20 @@ import { Sparkles, Menu, X, Globe, ChevronDown, Check } from "lucide-react";
 import GlassButton from "./GlassButton";
 import GlowButton from "./GlowButton";
 import { usePathname, useRouter } from "next/navigation";
-
-const links = [
-  { label: "About Us", id: "about" },
-  { label: "Pricing", id: "pricing" },
-  { label: "Affiliate", href: "/partners" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", id: "contact" },
-];
+import { useLanguage, type Locale } from "@/app/i18n/LanguageContext";
 
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const { locale: language, setLocale: setLanguage, t } = useLanguage();
+
+  const links = [
+    { label: t.header.nav.about, id: "about" },
+    { label: t.header.nav.pricing, id: "pricing" },
+    { label: t.header.nav.affiliate, href: "/partners" },
+    { label: t.header.nav.blog, href: "/blog" },
+    { label: t.header.nav.contact, id: "contact" },
+  ];
 
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -49,12 +51,11 @@ export default function Navbar() {
   }, []);
 
   // Language
-  const languages = [
+  const languages: { code: Locale; label: string }[] = [
     { code: "EN", label: "English" },
     { code: "VI", label: "Vietnamese" },
     { code: "FR", label: "Français" },
   ];
-  const [language, setLanguage] = useState("EN");
   const [openLanguage, setOpenLanguage] = useState(false);
   const [canHover, setCanHover] = useState(false);
   const languageRef = useRef<HTMLDivElement>(null);
@@ -285,7 +286,7 @@ export default function Navbar() {
                     href="https://cibot.agentcollab.ai/login"
                     target="_blank"
                   >
-                    Sign in
+                    {t.header.signIn}
                   </GlassButton>
                   <GlassButton
                     className="!border-[#a6daff]/50 !bg-[radial-gradient(circle_at_25%_15%,#a6daff_0%,#7daed2_35%,#5785b3_100%)] !text-white !shadow-[0_0_20px_rgba(166,218,255,0.2)] !transition-all !duration-300 !ease-out hover:!bg-[radial-gradient(circle_at_25%_15%,#bde5ff_0%,#94c5e8_35%,#6f9bc5_100%)] hover:!shadow-[0_0_24px_rgba(166,218,255,0.28)] hover:!brightness-[1.03]"
@@ -293,7 +294,7 @@ export default function Navbar() {
                     target="_blank"
                     startIcon={<Sparkles className="h-4 w-4" />}
                   >
-                    Free Trial
+                    {t.header.freeTrial}
                   </GlassButton>
                 </div>
                 <div className="flex items-center gap-0.5 lg:hidden">
@@ -304,7 +305,7 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className="p-2 text-sm text-left text-[#d5dbe6] transition-colors hover:text-white"
                   >
-                    Sign in
+                    {t.header.signIn}
                   </a>
                   <span className="h-3.5 w-px bg-white/20" />
                   <a
@@ -314,7 +315,7 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className="p-2 text-sm text-left text-[#d5dbe6] transition-colors hover:text-white"
                   >
-                    Free Trial
+                    {t.header.freeTrial}
                   </a>
                 </div>
                 <button

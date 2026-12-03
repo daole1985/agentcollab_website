@@ -14,6 +14,7 @@ import {
 import type { SVGProps, ComponentType } from "react";
 import { motion } from "motion/react";
 import FadeInUp from "./animations/FadeInUp";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 type BrandIcon = ComponentType<SVGProps<SVGSVGElement>>;
 type ConnectorIcon = LucideIcon | BrandIcon;
@@ -226,6 +227,8 @@ function MarqueeRow({
 }
 
 export default function Integrations() {
+  const { t } = useLanguage();
+
   return (
     <section className="section-glow overflow-hidden py-16 lg:py-24">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
@@ -233,23 +236,20 @@ export default function Integrations() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <Layers className="h-3.5 w-3.5" />
-              Integrations
+              {t.integrations.badge}
             </div>
           </div>
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                <span className="font-serif-italic">Multi-Platform</span>{" "}
-                Integrations
+                <span className="font-serif-italic">
+                  {t.integrations.titleHighlight}
+                </span>{" "}
+                {t.integrations.titleSuffix}
               </span>
             </h2>
           </div>
-          <p>
-            Connect 100+ leading platforms and business apps like Gmail and
-            HubSpot to centralize data, automate workflows, and empower your AI
-            agents to seamlessly access information and interact with external
-            services.
-          </p>
+          <p>{t.integrations.subtitle}</p>
         </FadeInUp>
         <div className="mt-10 lg:mt-14">
           <motion.div

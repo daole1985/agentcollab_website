@@ -1,6 +1,7 @@
 "use client";
 
 import { List } from "lucide-react";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 type TocItem = {
   id: string;
@@ -9,6 +10,7 @@ type TocItem = {
 };
 
 export default function TableOfContents({ items }: { items: TocItem[] }) {
+  const { t } = useLanguage();
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (!element) return;
@@ -33,7 +35,7 @@ export default function TableOfContents({ items }: { items: TocItem[] }) {
     >
       <div className="flex shrink-0 items-center gap-2 text-sm font-medium text-white">
         <List className="h-4 w-4" />
-        <span>Table of Contents</span>
+        <span>{t.blog.tableOfContents}</span>
       </div>
 
       <ul className="mt-4 space-y-2.5 overflow-y-auto pr-2">

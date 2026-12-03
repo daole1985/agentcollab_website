@@ -11,134 +11,19 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import GlassButton from "./GlassButton";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
-const faqData = {
-  miscellaneous: [
-    {
-      question: "What makes Agentcollab unique?",
-      answer:
-        "Agentcollab stands out with intelligent data management and annotation capabilities, AI-powered workflow automation, and support for multiple annotation methods, helping teams save time and improve accuracy.",
-    },
-    {
-      question: "Is Agentcollab free to use?",
-      answer:
-        "Agentcollab offers a free plan with essential features, making it ideal for individuals and small teams looking to explore and manage data efficiently.",
-    },
-    {
-      question: "Can I use Agentcollab on mobile devices?",
-      answer:
-        "Yes, Agentcollab is available on mobile devices. However, we believe the best experience is on desktop, where you can manage conversations, enter data, and navigate more efficiently with a keyboard and mouse.",
-    },
-    {
-      question: "What types of data can Agentcollab handle?",
-      answer:
-        "Agentcollab supports various data types, including text, images, audio, and video, enabling businesses to manage and analyze data according to their needs.",
-    },
-    {
-      question: "Can Agentcollab integrate with my existing business systems?",
-      answer:
-        "Yes. Agentcollab provides APIs that allow seamless integration with your existing systems, helping streamline workflows and maximize the value of your data.",
-    },
-    {
-      question: "How much does AI usage cost?",
-      answer:
-        "AI usage costs depend on the plan you choose. The free plan includes limited AI capabilities, while premium plans provide more advanced automation and AI-powered features.",
-    },
-    {
-      question: "How can I contact support if I encounter an issue?",
-      answer:
-        "You can reach the Agentcollab support team through email, live chat, or our community channels for prompt assistance.",
-    },
-  ],
-
-  functioning: [
-    {
-      question: "How does Agentcollab process user requests?",
-      answer:
-        "User input is routed through a central orchestration layer that directs requests to the most appropriate AI models, tools, and data sources.",
-    },
-    {
-      question: "How does the AI chatbot understand user intent?",
-      answer:
-        "The chatbot uses Natural Language Understanding (NLU) to analyze user intent and extract relevant entities from messages in real time.",
-    },
-    {
-      question: "Can the chatbot handle multi-turn conversations?",
-      answer:
-        "Yes. The system maintains conversation context through memory and session tracking, enabling coherent responses across multi-step interactions.",
-    },
-    {
-      question: "What happens if the chatbot doesn't know the answer?",
-      answer:
-        "When confidence is low, the chatbot can escalate the conversation to a human agent or ask follow-up questions for clarification.",
-    },
-    {
-      question: "How does the chatbot deliver fast responses?",
-      answer:
-        "The platform is optimized for speed through caching, lightweight APIs, and intelligent model selection to minimize latency.",
-    },
-    {
-      question: "Does the chatbot support multiple languages?",
-      answer:
-        "Yes. The chatbot supports multiple languages through real-time translation and native language understanding capabilities.",
-    },
-    {
-      question: "Can the chatbot connect to other platforms?",
-      answer:
-        "Absolutely. It can integrate with CRMs, customer support systems, databases, and third-party APIs through secure connections.",
-    },
-  ],
-
-  integrations: [
-    {
-      question: "Which systems can the AI chatbot integrate with?",
-      answer:
-        "The chatbot can integrate with CRMs, order management systems, customer support software, email platforms, and messaging services such as Facebook, Zalo, and Slack.",
-    },
-    {
-      question: "How does the integration process work?",
-      answer:
-        "Through APIs and webhooks, the chatbot can connect with existing systems and exchange data in real time.",
-    },
-    {
-      question: "Can the chatbot connect to internal databases?",
-      answer:
-        "Yes. The chatbot supports querying and writing data directly to databases such as MySQL, PostgreSQL, MongoDB, and Google Sheets.",
-    },
-    {
-      question: "Can the chatbot work with e-commerce platforms?",
-      answer:
-        "Absolutely. The chatbot integrates with platforms such as Shopify, WooCommerce, and Haravan to assist with product recommendations and order management.",
-    },
-    {
-      question: "Can I integrate the chatbot with project management tools?",
-      answer:
-        "Yes. The chatbot can connect with tools like Trello, Notion, ClickUp, and Asana to create, update, and manage tasks automatically.",
-    },
-    {
-      question: "Can the chatbot send automated notifications?",
-      answer:
-        "Yes. The chatbot can automatically send notifications through email, SMS, Telegram, Messenger, and other communication channels.",
-    },
-    {
-      question: "Are integrations secure?",
-      answer:
-        "We use industry-standard security measures, including HTTPS, OAuth 2.0, and role-based access controls, to ensure your data remains protected during integrations.",
-    },
-  ],
-} as const;
-
-type Category = keyof typeof faqData;
-
-const categories: { id: Category; label: string }[] = [
-  { id: "miscellaneous", label: "General" },
-  { id: "functioning", label: "How It Works" },
-  { id: "integrations", label: "Integrations" },
-];
+type Category = "miscellaneous" | "functioning" | "integrations";
 
 export default function FAQ() {
+  const { t } = useLanguage();
+  const categories: { id: Category; label: string }[] = [
+    { id: "miscellaneous", label: t.faq.categories.miscellaneous },
+    { id: "functioning", label: t.faq.categories.functioning },
+    { id: "integrations", label: t.faq.categories.integrations },
+  ];
   const [active, setActive] = useState<Category>("miscellaneous");
-  const items = faqData[active];
+  const items = t.faq.data[active];
   const activeIndex = categories.findIndex((c) => c.id === active);
 
   const scrollToContact = () => {
@@ -162,21 +47,20 @@ export default function FAQ() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <MessagesSquare className="h-3.5 w-3.5" />
-              FAQ
+              {t.faq.badge}
             </div>
           </div>
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                <span className="font-serif-italic">Frequently</span> Asked
-                Questions
+                <span className="font-serif-italic">
+                  {t.faq.titleHighlight}
+                </span>{" "}
+                {t.faq.titleSuffix}
               </span>
             </h2>
           </div>
-          <p>
-            A collection of commonly asked questions to help you save time and
-            feel more confident when using our service.
-          </p>
+          <p>{t.faq.subtitle}</p>
         </FadeInUp>
         <FadeInUp delay={0.2}>
           <div className="mt-8 flex flex-col items-center gap-3">
@@ -235,17 +119,17 @@ export default function FAQ() {
                 <div className="mx-auto mb-5 h-12 w-12 flex items-center justify-center bg-[#10131c] rounded-lg shadow-[rgba(207,231,255,0.2)_0px_1px_1px_0px_inset,0px_0.796192px_0.796192px_-0.875px_rgba(87,133,179,0.48),0px_2.41451px_2.41451px_-1.75px_rgba(87,133,179,0.455),0px_6.38265px_6.38265px_-2.625px_rgba(87,133,179,0.4),0px_20px_20px_-3.5px_rgba(87,133,179,0.21)]">
                   <HelpCircle className="h-5 w-5" />
                 </div>
-                <h3 className="text-xl font-medium">Still have questions?</h3>
-                <p className="mt-2 text-sm">
-                  Feel free to get in touch with us today!
-                </p>
+                <h3 className="text-xl font-medium">
+                  {t.faq.stillHaveQuestions}
+                </h3>
+                <p className="mt-2 text-sm">{t.faq.stillHaveQuestionsDesc}</p>
                 <div className="mt-6 inline-block">
                   <GlassButton
                     as="button"
                     onClick={scrollToContact}
                     startIcon={<ArrowUpRight size={18} />}
                   >
-                    Contact Us
+                    {t.faq.contactUs}
                   </GlassButton>
                 </div>
               </div>

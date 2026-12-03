@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 export default function NotFound() {
+  const { t } = useLanguage();
+
   return (
     <section className="py-12 lg:py-20 -mt-16 lg:-mt-28 flex flex-col items-center justify-center min-h-screen text-center">
       <div className="container lg:max-w-7xl mx-auto px-6 lg:px-16 2xl:px-0">
-        <h1 className="text-4xl font-medium">404 - Không tìm thấy trang</h1>
-        <p className="mt-4">
-          Xin lỗi, chúng tôi không thể tìm thấy trang bạn yêu cầu.
-        </p>
+        <h1 className="text-4xl font-medium">{t.notFound.title}</h1>
+        <p className="mt-4">{t.notFound.description}</p>
         <div className="pt-8">
           <Link
             href="/"
@@ -18,7 +19,7 @@ export default function NotFound() {
           >
             <span className="relative z-1 flex items-center gap-2">
               <ArrowLeft className="w-[18px] h-[18px] text-primary" />
-              Quay về trang chủ
+              {t.notFound.backHome}
             </span>
           </Link>
         </div>

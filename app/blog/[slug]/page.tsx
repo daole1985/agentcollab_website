@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import FadeInUp from "@/app/components/animations/FadeInUp";
 import { posts } from "../posts";
 import TableOfContents from "./TableOfContents";
+import BackToBlogsButton from "./BackToBlogsButton";
 
 function toSectionId(heading: string, index: number) {
   const slug = heading
@@ -85,13 +84,7 @@ export default async function BlogDetailPage({ params }: Props) {
     <section className="section-glow relative overflow-hidden pt-28 pb-16 lg:pt-40 lg:pb-24">
       <div className="max-w-[820px] mx-auto px-5 sm:px-6 relative z-10">
         <FadeInUp>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-xs font-medium hover:text-white"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back To All Blogs
-          </Link>
+          <BackToBlogsButton />
 
           <div className="mt-8 flex items-center justify-between gap-4 text-sm opacity-60">
             <span className="inline-flex px-3 py-1 text-sm text-white bg-[#10131c] rounded-lg p-3 shadow-[inset_0_1px_1px_rgba(207,231,255,0.2)]">

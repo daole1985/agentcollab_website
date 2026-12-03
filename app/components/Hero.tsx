@@ -4,6 +4,7 @@ import { motion, type Variants } from "motion/react";
 import ParticlesBackground from "./ParticlesBackground";
 import { Sparkles, ChevronDown, ArrowUpRight } from "lucide-react";
 import GlowButton from "./GlowButton";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 const zoomIn: Variants = {
   hidden: { opacity: 0, scale: 0.92, y: 20 },
@@ -11,6 +12,7 @@ const zoomIn: Variants = {
 };
 
 export default function Hero() {
+  const { t } = useLanguage();
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (!element) return;
@@ -80,7 +82,7 @@ export default function Hero() {
               <span className="absolute h-3 w-3 animate-[ripple_2.5s_ease-out_infinite] rounded-full bg-[#a6daff] opacity-50" />
               <span className="h-2 w-2 rounded-full bg-[#a6daff] shadow-[0_0_20px_0_rgba(168,209,255,0.5)]" />
             </div>
-            A COMPLETE PLATFORM FOR ENTERPRISE
+            {t.hero.badge}
           </div>
         </motion.div>
 
@@ -90,8 +92,9 @@ export default function Hero() {
           className="mt-7 max-w-4xl xl:max-w-6xl text-4xl sm:text-5xl lg:text-6xl xl:text-7xl !leading-tight tracking-tight"
         >
           <span className="font-semibold text-gradient-hero">
-            Automate, Integrate, Communicate –{" "}
-            <span className="font-serif-italic">AI‑Powered</span> Efficiency
+            {t.hero.titlePrefix}{" "}
+            <span className="font-serif-italic">{t.hero.titleHighlight}</span>
+            {t.hero.titleSuffix ? ` ${t.hero.titleSuffix}` : ""}
           </span>
         </motion.h1>
 
@@ -100,7 +103,7 @@ export default function Hero() {
           transition={{ duration: 0.9, ease: "easeOut" }}
           className="mt-6 max-w-xl text-base text-[#8b95a7] sm:text-lg"
         >
-          Free up your time for what matters most
+          {t.hero.subtitle}
         </motion.p>
 
         <motion.div
@@ -114,7 +117,7 @@ export default function Hero() {
             target="_blank"
             endIcon={<ArrowUpRight size={18} />}
           >
-            Get Started
+            {t.hero.cta}
           </GlowButton>
         </motion.div>
       </motion.div>
@@ -122,7 +125,7 @@ export default function Hero() {
       {/* Scroll indicator */}
       <motion.button
         onClick={scrollNext}
-        aria-label="Scroll to next section"
+        aria-label={t.hero.scrollNext}
         className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-[#B8C0D4]"
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}

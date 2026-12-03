@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Share2, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
 import FadeInUp from "./animations/FadeInUp";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 const channels = [
   { name: "Website", type: "website", image: "/images/channel/website.svg" },
@@ -47,6 +48,7 @@ function ChannelImage({ image, name }: { image: string; name: string }) {
 }
 
 export default function Integrations() {
+  const { t } = useLanguage();
   const sliderRef = useRef<HTMLDivElement>(null);
 
   const [showNavigation, setShowNavigation] = useState(false);
@@ -95,40 +97,31 @@ export default function Integrations() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
                 <Share2 className="h-3.5 w-3.5" />
-                Channels
+                {t.channels.badge}
               </div>
             </div>
             <div>
               <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
                 <span className="inline-block bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                  Messaging <span className="font-serif-italic">Channels</span>
+                  {t.channels.titlePrefix}{" "}
+                  <span className="font-serif-italic">
+                    {t.channels.titleHighlight}
+                  </span>
                 </span>
               </h2>
             </div>
-            <p>
-              Connect with customers across their favorite channels and manage
-              every conversation seamlessly.
-            </p>
+            <p>{t.channels.subtitle}</p>
           </FadeInUp>
           <FadeInUp className="space-y-3 text-sm leading-relaxed text-[#8b95a7] text-center lg:text-left">
             <p>
-              Our conversational agents meet your customers where they are -
-              whether on your website, mobile app, customer portal, or popular
-              messaging and social media platforms such as{" "}
-              <span className="font-semibold">
-                Messenger, Instagram, WhatsApp, Telegram, TikTok, Zalo...
-              </span>
-              . Customers can get instant answers and support through their
-              preferred channels.
+              {t.channels.p1Start}{" "}
+              <span className="font-semibold">{t.channels.p1Highlight}</span>
+              {t.channels.p1End}
             </p>
             <p>
-              Connect our solution with your existing business tools to
-              personalize conversations, automate responses, and qualify
-              customer inquiries. We seamlessly integrate with{" "}
-              <span className="font-semibold">
-                CMS platforms, CRM systems, booking platforms,
-              </span>{" "}
-              and more.
+              {t.channels.p2Start}{" "}
+              <span className="font-semibold">{t.channels.p2Highlight}</span>{" "}
+              {t.channels.p2End}
             </p>
           </FadeInUp>
         </div>

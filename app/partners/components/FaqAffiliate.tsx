@@ -10,60 +10,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import GlassButton from "@/app/components/GlassButton";
-
-const faqData = [
-  {
-    question:
-      "Do I need a website or blog to join the AgentCollab affiliate program?",
-    answer:
-      "No, you don't need a website or blog. You can drive traffic through YouTube, social media, or any other channel of your choice.",
-  },
-  {
-    question:
-      "Does the AgentCollab affiliate program offer recurring commissions?",
-    answer:
-      "Yes. You will receive a 30% lifetime recurring commission on all revenue from your referrals, for as long as they continue using the service.",
-  },
-  {
-    question: "What payment methods are accepted?",
-    answer:
-      "We pay via bank transfer and also support PayPal for added flexibility.",
-  },
-  {
-    question: "When will I receive my payouts?",
-    answer:
-      "You will receive your payment one month after your referral completes their transaction.",
-  },
-  {
-    question:
-      "What happens if a customer visits through my link but later purchases directly?",
-    answer:
-      "We use a 30-day tracking cookie. If the customer makes a purchase within this window, you will still receive the commission, even if they return to the site directly.",
-  },
-  {
-    question:
-      "Do you provide resources to promote the AgentCollab affiliate program?",
-    answer:
-      "Yes. We provide a full suite of marketing resources, including images, content templates, guides, sales pitches, and more to help you promote effectively.",
-  },
-  {
-    question: "How can I sign up for the affiliate program?",
-    answer:
-      "Simply create an affiliate account, get your personal link, share it with your audience, and start earning a 30% lifetime commission.",
-  },
-  {
-    question: "Is there a limit to how many people I can refer?",
-    answer:
-      "There is no limit. The more people you refer, the more commissions you can earn.",
-  },
-  {
-    question: "Can I track my performance?",
-    answer:
-      "Yes. You will have a dashboard to track clicks, sign-ups, conversions, and commissions in real time.",
-  },
-];
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 export default function FAQ() {
+  const { t } = useLanguage();
   const scrollToContact = () => {
     const element = document.getElementById("contact");
     if (!element) return;
@@ -85,21 +35,20 @@ export default function FAQ() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <MessagesSquare className="h-3.5 w-3.5" />
-              FAQ
+              {t.partners.faq.badge}
             </div>
           </div>
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                Frequently Asked{" "}
-                <span className="font-serif-italic">Questions</span>
+                {t.partners.faq.titlePrefix}{" "}
+                <span className="font-serif-italic">
+                  {t.partners.faq.titleHighlight}
+                </span>
               </span>
             </h2>
           </div>
-          <p>
-            Got questions? We’ve compiled quick fixes to the most common issues
-            so you can confidently become an Agentcollab affiliate.
-          </p>
+          <p>{t.partners.faq.subtitle}</p>
         </FadeInUp>
         <div className="w-full max-w-2xl lg:max-w-[1000px] mx-auto mt-10 lg:mt-14 space-y-4">
           <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
@@ -110,7 +59,7 @@ export default function FAQ() {
                 defaultValue="i-0"
                 className="space-y-3"
               >
-                {faqData.map((item, i) => (
+                {t.partners.faq.items.map((item, i) => (
                   <AccordionItem
                     key={`i-${i}`}
                     value={`i-${i}`}
@@ -131,9 +80,11 @@ export default function FAQ() {
                 <div className="mx-auto mb-5 h-12 w-12 flex items-center justify-center bg-[#10131c] rounded-lg shadow-[rgba(207,231,255,0.2)_0px_1px_1px_0px_inset,0px_0.796192px_0.796192px_-0.875px_rgba(87,133,179,0.48),0px_2.41451px_2.41451px_-1.75px_rgba(87,133,179,0.455),0px_6.38265px_6.38265px_-2.625px_rgba(87,133,179,0.4),0px_20px_20px_-3.5px_rgba(87,133,179,0.21)]">
                   <HelpCircle className="h-5 w-5" />
                 </div>
-                <h3 className="text-xl font-medium">Still have questions?</h3>
+                <h3 className="text-xl font-medium">
+                  {t.partners.faq.stillHaveQuestions}
+                </h3>
                 <p className="mt-2 text-sm">
-                  Feel free to get in touch with us today!
+                  {t.partners.faq.stillHaveQuestionsDesc}
                 </p>
                 <div className="mt-6 inline-block">
                   <GlassButton
@@ -142,7 +93,7 @@ export default function FAQ() {
                     startIcon={<ArrowUpRight size={18} />}
                     onClick={scrollToContact}
                   >
-                    Contact Us
+                    {t.partners.faq.contactUs}
                   </GlassButton>
                 </div>
               </div>

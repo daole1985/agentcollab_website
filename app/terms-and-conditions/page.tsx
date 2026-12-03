@@ -1,12 +1,16 @@
 "use client";
 
+import { useLanguage } from "@/app/i18n/LanguageContext";
+
 export default function TearmsPage() {
+  const { t } = useLanguage();
+
   return (
     <section className="section-glow overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-24">
       <div className="max-w-[820px] mx-auto px-5 sm:px-6 relative z-10">
         <div className="mb-6">
           <h1 className="text-[36px] lg:text-[44px] leading-tight font-medium">
-            Terms and Conditions
+            {t.legal.termsTitle}
           </h1>
         </div>
         <article className="detail-post">

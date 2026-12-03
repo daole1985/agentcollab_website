@@ -6,6 +6,7 @@ import ParticlesBackground from "@/app/components/ParticlesBackground";
 import { ArrowUpRight, ChevronDown, Check } from "lucide-react";
 import GlowButton from "@/app/components/GlowButton";
 import PricingSlider from "./PricingSlider";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 const zoomIn: Variants = {
   hidden: { opacity: 0, scale: 0.92, y: 20 },
@@ -25,6 +26,7 @@ const cardClass =
   "group relative p-8 flex flex-col items-center bg-[#04070d] rounded-2xl border border-solid border-[rgba(216,231,242,0.07)] shadow-[rgba(207,231,255,0.2)_0px_2px_1px_0px_inset] overflow-hidden text-center";
 
 export default function Hero() {
+  const { t } = useLanguage();
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
     if (!element) return;
@@ -149,7 +151,7 @@ export default function Hero() {
               <span className="absolute h-3 w-3 animate-[ripple_2.5s_ease-out_infinite] rounded-full bg-[#a6daff] opacity-50" />
               <span className="h-2 w-2 rounded-full bg-[#a6daff] shadow-[0_0_20px_0_rgba(168,209,255,0.5)]" />
             </div>
-            NEW GEN AI AUTOMATION AFFILIATE
+            {t.partners.hero.badge}
           </div>
         </motion.div>
 
@@ -159,10 +161,10 @@ export default function Hero() {
           className="mt-7 max-w-4xl text-5xl !leading-[1.15] sm:text-6xl md:text-7xl"
         >
           <span className="font-semibold text-gradient-hero">
-            Earn 30%
+            {t.partners.hero.titleTop}
             <br />
             <span className="font-serif-italic">
-              On Your Customer’s First Payment
+              {t.partners.hero.titleHighlight}
             </span>
           </span>
         </motion.h1>
@@ -175,24 +177,26 @@ export default function Hero() {
             <div className="flex flex-col items-center gap-3 -mt-2 mb-4">
               <div className="relative inline-flex p-1 items-center bg-[#10131c] rounded-lg border border-solid border-[rgba(216,231,242,0.07)] shadow-[rgba(207,231,255,0.2)_0px_1px_1px_0px_inset] overflow-hidden whitespace-nowrap">
                 <span
-                  className={`absolute top-1 bottom-1 w-24 ${billing === "monthly" ? "left-1" : "left-[calc(6rem+4px)]"} rounded-[6px] bg-[rgba(255,255,255,0.1)] transition-all duration-300`}
+                  className={`absolute top-1 bottom-1 w-28 ${billing === "monthly" ? "left-1" : "left-[calc(7rem+4px)]"} rounded-[6px] bg-[rgba(255,255,255,0.1)] transition-all duration-300`}
                 />
                 {(["monthly", "yearly"] as const).map((b) => (
                   <button
                     key={b}
                     type="button"
                     onClick={() => setBilling(b)}
-                    className={`relative z-10 w-24 px-4 py-1.5 text-sm font-medium transition-colors ${
+                    className={`relative z-10 w-28 px-4 py-1.5 text-sm font-medium transition-colors ${
                       billing === b ? "text-white" : ""
                     }`}
                   >
-                    {b === "monthly" ? "Monthly" : "Yearly"}
+                    {b === "monthly"
+                      ? t.partners.hero.monthly
+                      : t.partners.hero.yearly}
                   </button>
                 ))}
               </div>
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-4 mb-8">
-              <span>Total Earnings</span>
+              <span>{t.partners.hero.totalEarnings}</span>
               {/* <div className="relative text-xs font-medium uppercase tracking-wider">
                 <button
                   type="button"
@@ -240,24 +244,24 @@ export default function Hero() {
                 <span className="text-4xl text-white font-medium">
                   {formatPrice(totalAll)}
                 </span>
-                <span className="text-sm">/month</span>
+                <span className="text-sm">{t.partners.hero.perMonth}</span>
               </div>
             </div>
             <div className="space-y-10">
               <PricingSlider
-                label="Starter Plan"
+                label={t.partners.hero.starterPlan}
                 value={branchesStarter}
                 setValue={setBranchesStarter}
                 basePriceFormatted={formatPrice(starterBasePrice) || ""}
               />
               <PricingSlider
-                label="Pro Plan"
+                label={t.partners.hero.proPlan}
                 value={branchesPro}
                 setValue={setBranchesPro}
                 basePriceFormatted={formatPrice(proBasePrice) || ""}
               />
               <PricingSlider
-                label="Business Plan"
+                label={t.partners.hero.businessPlan}
                 value={branchesBusiness}
                 setValue={setBranchesBusiness}
                 basePriceFormatted={formatPrice(businessBasePrice) || ""}
@@ -275,7 +279,7 @@ export default function Hero() {
                 target="_blank"
                 endIcon={<ArrowUpRight size={18} />}
               >
-                Become a Affiliate
+                {t.partners.hero.cta}
               </GlowButton>
             </motion.div>
           </div>
@@ -284,7 +288,7 @@ export default function Hero() {
       {/* Scroll indicator */}
       <motion.button
         onClick={scrollNext}
-        aria-label="Scroll to next section"
+        aria-label={t.partners.hero.scrollNext}
         className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-[#B8C0D4]"
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}

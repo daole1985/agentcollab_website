@@ -5,6 +5,7 @@ import Script from "next/script";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ChatWidget from "./components/ChatWidget";
+import { LanguageProvider } from "./i18n/LanguageContext";
 
 const inter = Inter({
   subsets: ["latin", "vietnamese"],
@@ -63,10 +64,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <ChatWidget />
+        <LanguageProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <ChatWidget />
+        </LanguageProvider>
       </body>
     </html>
   );

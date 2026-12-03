@@ -4,59 +4,17 @@ import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { UsersRound, UserRoundCheck } from "lucide-react";
 import FadeInUp from "./animations/FadeInUp";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
-const clients = [
-  {
-    title: "Boosted Conversion Rate and 24/7 Personal Shopping Assistant",
-    desc: "Our generative AI assistant delivers personalized shopping support 24/7, from size recommendations and style suggestions to order tracking. It reduces cart abandonment while freeing our sales team to focus on high-value customers.",
-    image: "/images/customer1.jpg",
-    metrics: [
-      { value: "35%", label: "increase in Conversion Rate" },
-      { value: "$42", label: "increase in Average Order Value" },
-    ],
-    quote: (
-      <>
-        The AI transformed our{" "}
-        <span className="font-serif-italic text-white">customer journey</span>{" "}
-        and made every interaction feel personal and effortless.
-      </>
-    ),
-  },
-  {
-    title: "Optimized Patient Scheduling and Reduced No-Shows",
-    desc: "Our AI-powered scheduling system predicts patient behavior, automates appointment reminders, and fills cancellation gaps in real-time. This keeps doctors fully booked while reducing the administrative workload for our team.",
-    image: "/images/customer2.jpg",
-    metrics: [
-      { value: "40%", label: "reduction in No-Show Rate" },
-      { value: "$120K", label: "additional Annual Revenue" },
-    ],
-    quote: (
-      <>
-        Their <span className="font-serif-italic text-white">AI workflows</span>{" "}
-        helped us scale our operations efficiently without adding administrative
-        staff.
-      </>
-    ),
-  },
-  {
-    title: "Accelerated Property Matching and Lead Qualification",
-    desc: "Our AI Agent captures, qualifies, and segments buyer leads within seconds, then matches them with properties based on budget and lifestyle. Agents can focus on qualified prospects instead of manual lead screening.",
-    image: "/images/customer3.jpg",
-    metrics: [
-      { value: "2.4K", label: "qualified leads generated" },
-      { value: "12 hrs", label: "saved per week on lead screening" },
-    ],
-    quote: (
-      <>
-        We turned complex lead management into a{" "}
-        <span className="font-serif-italic text-white">smooth, automated</span>{" "}
-        process with clear measurable results.
-      </>
-    ),
-  },
+const clientImages = [
+  "/images/customer1.jpg",
+  "/images/customer2.jpg",
+  "/images/customer3.jpg",
 ];
 
 export default function OurClients() {
+  const { t } = useLanguage();
+  const clients = t.ourClients.clients;
   const [active, setActive] = useState(0);
   const [maxCardHeight, setMaxCardHeight] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
@@ -143,22 +101,24 @@ export default function OurClients() {
   return (
     <section className="section-glow overflow-hidden py-16 lg:py-24">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
-        <FadeInUp className="max-w-xl mx-auto text-center flex flex-col gap-2.5">
+        <FadeInUp className="max-w-2xl mx-auto text-center flex flex-col gap-2.5">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <UsersRound className="h-3.5 w-3.5" />
-              OUR CLIENTS
+              {t.ourClients.badge}
             </div>
           </div>
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                <span className="font-serif-italic">Success</span> Stories to
-                Inspire
+                <span className="font-serif-italic">
+                  {t.ourClients.titleHighlight}
+                </span>{" "}
+                {t.ourClients.titleSuffix}
               </span>
             </h2>
           </div>
-          <p>Discover how businesses and creators achieve results</p>
+          <p>{t.ourClients.subtitle}</p>
         </FadeInUp>
         {/* Stacked cards for desktop / Horizontal slider for mobile */}
         <FadeInUp>
@@ -256,7 +216,7 @@ export default function OurClients() {
 
                         <div className="overflow-hidden rounded-xl border border-[rgba(216,231,242,0.07)] aspect-[4/3]">
                           <img
-                            src={c.image}
+                            src={clientImages[i]}
                             alt={c.title}
                             loading="lazy"
                             width={896}
@@ -276,7 +236,11 @@ export default function OurClients() {
                         key={i}
                         className="text-2xl sm:text-3xl font-medium leading-snug text-[#5b6571] tracking-[-0.005em]"
                       >
-                        {c.quote}
+                        {c.quotePart1}{" "}
+                        <span className="font-serif-italic text-white">
+                          {c.quoteHighlight}
+                        </span>{" "}
+                        {c.quotePart2}
                       </motion.p>
                     </div>
                   </div>

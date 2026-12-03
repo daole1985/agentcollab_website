@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import GlowButton from "./GlowButton";
 import { X, Loader2, ArrowUpRight } from "lucide-react";
 import { createPortal } from "react-dom";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 type FormState = {
   fullName: string;
@@ -21,6 +22,7 @@ export default function ContactModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const { t } = useLanguage();
   const fullNameInputRef = useRef<HTMLInputElement>(null);
 
   const [form, setForm] = useState<FormState>({
@@ -66,25 +68,25 @@ export default function ContactModal({
   const validateField = (name: keyof FormState, value: string): string => {
     switch (name) {
       case "fullName":
-        if (!value.trim()) return "Please enter your full name";
+        if (!value.trim()) return t.contactForm.errors.fullNameRequired;
         if (value.trim().length > 100)
-          return "Full name must be less than 100 characters";
+          return t.contactForm.errors.fullNameMax;
         return "";
 
       case "phone":
-        if (!value.trim()) return "Please enter your phone number";
+        if (!value.trim()) return t.contactForm.errors.phoneRequired;
         if (!/^[+\d\s()-]{7,20}$/.test(value.trim()))
-          return "Invalid phone number";
+          return t.contactForm.errors.phoneInvalid;
         return "";
 
       case "email":
         if (value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()))
-          return "Invalid email address";
+          return t.contactForm.errors.emailInvalid;
         return "";
 
       case "message":
         if (value.length > 1000)
-          return "Message must be less than 1000 characters";
+          return t.contactForm.errors.messageMax;
         return "";
 
       default:
@@ -171,20 +173,19 @@ export default function ContactModal({
         {sent ? (
           <div className="pt-4 pr-8">
             <h3 className="text-2xl md:text-3xl leading-[1.25] font-medium">
-              Your information has been sent!
+              {t.contactForm.sentTitle}
             </h3>
             <p className="mt-5 text-sm leading-relaxed">
-              Thank you for contacting us. <br /> Our team will get back to you
-              as soon as possible via the provided email or phone number.
+              {t.contactForm.sentDesc1} <br /> {t.contactForm.sentDesc2}
             </p>
             <p className="mt-5 text-sm leading-relaxed">
-              While waiting, you can explore more Agent Builder platform{" "}
+              {t.contactForm.sentExploreModal}{" "}
               <a
                 href="#features"
                 onClick={handleCloseModal}
                 className="font-semibold text-white underline"
               >
-                here
+                {t.contactForm.here}
               </a>
               .
             </p>
@@ -193,20 +194,22 @@ export default function ContactModal({
           <div>
             <h3 className="text-2xl md:text-3xl leading-[1.25] font-medium">
               <span className="inline-block bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                Need support?{" "}
-                <span className="font-serif-italic">Contact us</span> now!{" "}
+                {t.contactForm.modalTitlePrefix}{" "}
+                <span className="font-serif-italic">
+                  {t.contactForm.modalTitleHighlight}
+                </span>{" "}
+                {t.contactForm.modalTitleSuffix}{" "}
               </span>{" "}
             </h3>
             <p className="mt-1 mb-8 text-sm leading-relaxed">
-              Please fill out the form below and we’ll get back to you as soon
-              as possible.
+              {t.contactForm.modalSubtitle}
             </p>
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div>
                 <input
                   ref={fullNameInputRef}
                   type="text"
-                  placeholder="Full Name *"
+                  placeholder={t.contactForm.fullNamePlaceholder}
                   value={form.fullName}
                   onChange={(e) => handleChange("fullName", e.target.value)}
                   className={inputCls}
@@ -217,7 +220,7 @@ export default function ContactModal({
               <div>
                 <input
                   type="tel"
-                  placeholder="Phone Number *"
+                  placeholder={t.contactForm.phonePlaceholder}
                   value={form.phone}
                   onChange={(e) => handleChange("phone", e.target.value)}
                   className={inputCls}
@@ -227,7 +230,7 @@ export default function ContactModal({
               <div>
                 <input
                   type="email"
-                  placeholder="Email"
+                  placeholder={t.contactForm.emailPlaceholderOptional}
                   value={form.email}
                   onChange={(e) => handleChange("email", e.target.value)}
                   className={inputCls}
@@ -236,7 +239,7 @@ export default function ContactModal({
               </div>
               <div>
                 <textarea
-                  placeholder="Message"
+                  placeholder={t.contactForm.messagePlaceholder}
                   value={form.message}
                   onChange={(e) => handleChange("message", e.target.value)}
                   className={`${inputCls} min-h-[110px]`}
@@ -255,7 +258,7 @@ export default function ContactModal({
                   }
                   endIcon={!loading ? <ArrowUpRight size={18} /> : null}
                 >
-                  {loading ? "Sending..." : "Send Now"}
+                  {loading ? t.contactForm.sending : t.contactForm.sendNow}
                 </GlowButton>
               </div>
             </form>

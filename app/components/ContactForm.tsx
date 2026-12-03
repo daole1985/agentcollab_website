@@ -6,6 +6,7 @@ import GlowButton from "./GlowButton";
 import { Loader2, ArrowUpRight, Headset, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import FadeInUp from "./animations/FadeInUp";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 type FormState = {
   fullName: string;
@@ -25,6 +26,7 @@ export default function ContactForm({
   autoFocus = false,
   onSuccess,
 }: ContactFormProps) {
+  const { t } = useLanguage();
   const fullNameInputRef = useRef<HTMLInputElement>(null);
 
   const [form, setForm] = useState<FormState>({
@@ -50,25 +52,25 @@ export default function ContactForm({
   const validateField = (name: keyof FormState, value: string): string => {
     switch (name) {
       case "fullName":
-        if (!value.trim()) return "Please enter your full name";
+        if (!value.trim()) return t.contactForm.errors.fullNameRequired;
         if (value.trim().length > 100)
-          return "Full name must be less than 100 characters";
+          return t.contactForm.errors.fullNameMax;
         return "";
 
       case "phone":
-        if (!value.trim()) return "Please enter your phone number";
+        if (!value.trim()) return t.contactForm.errors.phoneRequired;
         if (!/^[+\d\s()-]{7,20}$/.test(value.trim()))
-          return "Invalid phone number";
+          return t.contactForm.errors.phoneInvalid;
         return "";
 
       case "email":
         if (value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()))
-          return "Invalid email address";
+          return t.contactForm.errors.emailInvalid;
         return "";
 
       case "message":
         if (value.length > 1000)
-          return "Message must be less than 1000 characters";
+          return t.contactForm.errors.messageMax;
         return "";
 
       default:
@@ -167,7 +169,7 @@ export default function ContactForm({
             <Headset className="h-5 w-5" />
           </div>
           <h3 className="text-xl font-medium mb-6">
-            Have a question? Let's talk.
+            {t.contactForm.heading}
           </h3>
         </FadeInUp>
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -175,7 +177,7 @@ export default function ContactForm({
             <input
               ref={fullNameInputRef}
               type="text"
-              placeholder="Full Name *"
+              placeholder={t.contactForm.fullNamePlaceholder}
               value={form.fullName}
               onChange={(e) => handleChange("fullName", e.target.value)}
               className={inputCls}
@@ -186,7 +188,7 @@ export default function ContactForm({
           <div>
             <input
               type="tel"
-              placeholder="Phone Number *"
+              placeholder={t.contactForm.phonePlaceholder}
               value={form.phone}
               onChange={(e) => handleChange("phone", e.target.value)}
               className={inputCls}
@@ -196,7 +198,7 @@ export default function ContactForm({
           <div>
             <input
               type="email"
-              placeholder="Email *"
+              placeholder={t.contactForm.emailPlaceholderRequired}
               value={form.email}
               onChange={(e) => handleChange("email", e.target.value)}
               className={inputCls}
@@ -205,7 +207,7 @@ export default function ContactForm({
           </div>
           <div>
             <textarea
-              placeholder="Message"
+              placeholder={t.contactForm.messagePlaceholder}
               value={form.message}
               onChange={(e) => handleChange("message", e.target.value)}
               className={`${inputCls} min-h-[110px]`}
@@ -224,7 +226,7 @@ export default function ContactForm({
               }
               endIcon={!loading ? <ArrowUpRight size={18} /> : null}
             >
-              {loading ? "Sending..." : "Send Now"}
+              {loading ? t.contactForm.sending : t.contactForm.sendNow}
             </GlowButton>
           </div>
         </form>
@@ -251,22 +253,20 @@ export default function ContactForm({
 
               <div className="pt-2 pr-6">
                 <h3 className="text-2xl md:text-3xl leading-[1.25] font-medium text-white">
-                  Your information has been sent!
+                  {t.contactForm.sentTitle}
                 </h3>
                 <p className="mt-5 text-sm leading-relaxed text-[#8b95a7]">
-                  Thank you for contacting us. <br /> Our team will get back to
-                  you as soon as possible via the provided email or phone
-                  number.
+                  {t.contactForm.sentDesc1} <br /> {t.contactForm.sentDesc2}
                 </p>
                 <p className="mt-5 text-sm leading-relaxed text-[#8b95a7]">
-                  While waiting, you can explore more about Agentcollab{" "}
+                  {t.contactForm.sentExplore}{" "}
                   <Link
                     href="https://ai.cibot-sandbox.byte.vn/register"
                     onClick={handleCloseSentModal}
                     className="font-semibold text-white underline"
                     target="_blank"
                   >
-                    here
+                    {t.contactForm.here}
                   </Link>
                   .
                 </p>

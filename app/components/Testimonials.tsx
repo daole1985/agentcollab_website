@@ -3,44 +3,15 @@
 import { FadeInUp } from "./FadeInUp";
 import { MessageCircle } from "lucide-react";
 import Image from "next/image";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
-const items = [
-  {
-    n: "Nguyễn Minh Anh",
-    r: "Business Development Manager",
-    avatar: "/images/avatar1.jpg",
-    q: "The platform helped us automate customer inquiries and streamline vehicle listing management. Response times improved significantly, and our team can now focus o…",
-  },
-  {
-    n: "James Carter",
-    r: "Operations Manager",
-    avatar: "/images/avatar2.jpg",
-    q: "Managing orders and customer communications has become much easier. The automation workflows save hours of manual work every week and help us serve…",
-  },
-  {
-    n: "Lê Quốc Hưng",
-    r: "Sales Director",
-    avatar: "/images/avatar3.jpg",
-    q: "A seamless solution for yacht sales and charter operations. Client requests are organized efficiently, and our sales process is now more structured and scalable.",
-  },
-  {
-    n: "Sophia Martinez",
-    r: "Commercial Manager",
-    avatar: "/images/avatar4.jpg",
-    q: "The centralized system improved how we manage inquiries, quotations, and customer information. It has enhanced both productivity and service quality.",
-  },
-  {
-    n: "Phạm Thanh Hương",
-    r: "Digital Marketing Manager",
-    avatar: "/images/avatar5.jpg",
-    q: "The platform provides valuable insights and automation capabilities that help us engage customers more effectively while maintaining a consistent experience across channels.",
-  },
-  {
-    n: "Lars Petersen",
-    r: "General Manager",
-    avatar: "/images/avatar6.jpg",
-    q: "Guest communications, booking inquiries, and internal workflows are now handled much more efficiently. The solution has contributed to a smoother customer …",
-  },
+const avatars = [
+  "/images/avatar1.jpg",
+  "/images/avatar2.jpg",
+  "/images/avatar3.jpg",
+  "/images/avatar4.jpg",
+  "/images/avatar5.jpg",
+  "/images/avatar6.jpg",
 ];
 
 const brands = [
@@ -86,44 +57,50 @@ function MarqueeRow({
 }
 
 export default function Testimonials() {
+  const { t } = useLanguage();
+
   return (
     <section className="section-glow overflow-hidden py-16 lg:py-24">
       <div className="max-w-[1200px] mx-auto px-6 relative z-10">
-        <FadeInUp className="max-w-xl mx-auto text-center flex flex-col gap-2.5">
+        <FadeInUp className="max-w-2xl mx-auto text-center flex flex-col gap-2.5">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <MessageCircle className="h-3.5 w-3.5" />
-              REVIEWS
+              {t.testimonials.badge}
             </div>
           </div>
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                <span className="font-serif-italic">Trusted</span> by
-                Visionaries
+                <span className="font-serif-italic">
+                  {t.testimonials.titleHighlight}
+                </span>{" "}
+                {t.testimonials.titleSuffix}
               </span>
             </h2>
           </div>
-          <p>Hear from real users who achieved success with our automation</p>
+          <p>{t.testimonials.subtitle}</p>
         </FadeInUp>
         <div className="mt-10 lg:mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.map((t, i) => (
-            <FadeInUp key={t.n} delay={(i % 3) * 0.1}>
+          {t.testimonials.items.map((item, i) => (
+            <FadeInUp key={item.n} delay={(i % 3) * 0.1}>
               <div className="group relative h-full bg-[#04070d] rounded-2xl border border-solid border-[rgba(216,231,242,0.07)] text-left shadow-[rgba(207,231,255,0.2)_0px_2px_1px_0px_inset] overflow-hidden">
                 <div className="p-4 flex items-center gap-3 bg-[#04070d] rounded-2xl shadow-[rgba(207,231,255,0.2)_0px_2px_1px_0px_inset,rgba(207,231,255,0.1)_0px_-1px_1px_0px_inset]">
                   <Image
-                    src={t.avatar}
+                    src={avatars[i]}
                     width={50}
                     height={50}
-                    alt={t.n}
+                    alt={item.n}
                     className="w-[50px] h-[50px] rounded-lg object-cover border border-white/10"
                   />
                   <div className="min-w-0">
-                    <div className="leading-relaxed truncate mb-0.5">{t.n}</div>
-                    <div className="text-xs opacity-50 truncate">{t.r}</div>
+                    <div className="leading-relaxed truncate mb-0.5">
+                      {item.n}
+                    </div>
+                    <div className="text-xs opacity-50 truncate">{item.r}</div>
                   </div>
                 </div>
-                <div className="p-6">"{t.q}"</div>
+                <div className="p-6">"{item.q}"</div>
               </div>
             </FadeInUp>
           ))}

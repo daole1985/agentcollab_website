@@ -5,8 +5,11 @@ import { motion } from "motion/react";
 import FadeInUp from "./animations/FadeInUp";
 import ParticlesBackground from "./ParticlesBackground";
 import ContactForm from "./ContactForm";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 export default function CTA() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="contact"
@@ -16,19 +19,20 @@ export default function CTA() {
         <FadeInUp className="mx-auto max-w-3xl text-center flex flex-col gap-2.5">
           <div className="flex items-center justify-center gap-4 text-sm italic">
             <span className="h-px w-12 bg-white/20" />
-            Get in touch
+            {t.cta.eyebrow}
             <span className="h-px w-12 bg-white/20" />
           </div>
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                Reach Us <span className="font-serif-italic">Anytime</span>
+                {t.cta.titlePrefix}{" "}
+                <span className="font-serif-italic">{t.cta.titleHighlight}</span>
               </span>
             </h2>
           </div>
           <p className="max-w-xl mx-auto">
-            Every great collaboration starts with a conversation.
-            <br /> Let’s connect and explore what we can build together.
+            {t.cta.subtitleLine1}
+            <br /> {t.cta.subtitleLine2}
           </p>
         </FadeInUp>
 

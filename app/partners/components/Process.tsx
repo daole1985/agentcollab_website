@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import FadeInUp from "@/app/components/animations/FadeInUp";
 import GlowButton from "@/app/components/GlowButton";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 import {
   Route,
   CircleDollarSign,
@@ -453,63 +454,44 @@ function TrackPerformanceIllustration() {
   );
 }
 
-const steps = [
-  {
-    no: "Step 1",
-    visual: <AffiliateAccountVisual />,
-    title: "Create Your Affiliate Account",
-    desc: "Sign up as an Agentcollab affiliate and complete your profile to get started within minutes.",
-  },
-  {
-    no: "Step 2",
-    visual: <ReferralIllustration />,
-    title: "Get Your Referral Link",
-    desc: "Receive your unique referral link and access marketing resources to promote Agentcollab effectively.",
-  },
-  {
-    no: "Step 3",
-    visual: <ReferCustomersIllustration />,
-    title: "Refer New Customers",
-    desc: "Share your referral link through social media, websites, blogs, communities, and other channels.",
-  },
-  {
-    no: "Step 4",
-    visual: <TrackPerformanceIllustration />,
-    title: "Track Performance & Earn",
-    desc: "Monitor referrals in real time and earn a 30% lifetime commission for every successful customer.",
-  },
+const stepVisuals = [
+  <AffiliateAccountVisual key="step-1" />,
+  <ReferralIllustration key="step-2" />,
+  <ReferCustomersIllustration key="step-3" />,
+  <TrackPerformanceIllustration key="step-4" />,
 ];
 
 export default function Process() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="process"
       className="section-glow overflow-hidden py-16 lg:py-24"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
-        <FadeInUp className="max-w-lg mx-auto text-center flex flex-col gap-2.5">
+        <FadeInUp className="max-w-2xl mx-auto text-center flex flex-col gap-2.5">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <Route className="h-3.5 w-3.5" />
-              PROCESS
+              {t.partners.process.badge}
             </div>
           </div>
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                How to Join{" "}
-                <span className="font-serif-italic">Agentcollab</span>
+                {t.partners.process.titlePrefix}{" "}
+                <span className="font-serif-italic">
+                  {t.partners.process.titleHighlight}
+                </span>
               </span>
             </h2>
           </div>
-          <p>
-            A streamlined process designed to help affiliates get started
-            quickly and build a stable income.
-          </p>
+          <p className="max-w-lg mx-auto">{t.partners.process.subtitle}</p>
         </FadeInUp>
         <div className="mt-10 lg:mt-14 w-full max-w-[1000px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {steps.map((step, index) => (
+            {t.partners.process.steps.map((step, index) => (
               <div
                 key={step.no}
                 className="p-5 lg:p-8 bg-[#04070d] rounded-2xl border border-solid border-[rgba(216,231,242,0.07)] shadow-[rgba(207,231,255,0.2)_0px_2px_1px_0px_inset]"
@@ -530,7 +512,7 @@ export default function Process() {
                 {/* Visual */}
                 <div className="mt-8 h-[180px]">
                   <FadeInUp delay={index * 0.15} className="h-full w-full">
-                    {step.visual}
+                    {stepVisuals[index]}
                   </FadeInUp>
                 </div>
               </div>

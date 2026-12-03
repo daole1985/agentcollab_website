@@ -18,52 +18,20 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import FadeInUp from "./animations/FadeInUp";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
-const features: {
-  title: string;
-  desc: string;
-  left: LucideIcon;
-  right: LucideIcon;
-}[] = [
-  {
-    title: "AI Agent Builder",
-    desc: "Create, customize, and manage AI agents with flexible roles, behaviors, and workflows.",
-    left: Sparkles,
-    right: Settings,
-  },
-  {
-    title: "Omnichannel AI Chat",
-    desc: "Deliver instant, human-like conversations across web, mobile, and messaging platforms.",
-    left: MessageCircle,
-    right: Headphones,
-  },
-  {
-    title: "Workflow Automation",
-    desc: "Automate repetitive tasks, approvals, and business processes with intelligent workflows.",
-    left: Spline,
-    right: Zap,
-  },
-  {
-    title: "Ecosystem Connected",
-    desc: "Bridge your favorite applications to automate tasks and boost daily productivity.",
-    left: Globe,
-    right: Share2,
-  },
-  {
-    title: "AI Knowledge Hub",
-    desc: "Centralize documents, FAQs, and company data to power accurate AI responses.",
-    left: Database,
-    right: BookOpen,
-  },
-  {
-    title: "Analytics & Insights",
-    desc: "Track conversations, agent performance, and business outcomes with real-time analytics.",
-    left: TrendingUp,
-    right: PieChart,
-  },
+const featureIcons: { left: LucideIcon; right: LucideIcon }[] = [
+  { left: Sparkles, right: Settings },
+  { left: MessageCircle, right: Headphones },
+  { left: Spline, right: Zap },
+  { left: Globe, right: Share2 },
+  { left: Database, right: BookOpen },
+  { left: TrendingUp, right: PieChart },
 ];
 
 export default function Features() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="features"
@@ -74,27 +42,26 @@ export default function Features() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <Blocks className="h-3.5 w-3.5" />
-              FEATURES
+              {t.features.badge}
             </div>
           </div>
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                All features in{" "}
-                <span className="font-serif-italic">one place</span>
+                {t.features.titlePrefix}{" "}
+                <span className="font-serif-italic">
+                  {t.features.titleHighlight}
+                </span>
               </span>
             </h2>
           </div>
-          <p>
-            Build intelligent AI agents that automate support, sales, and
-            operations across every customer touchpoint
-          </p>
+          <p>{t.features.subtitle}</p>
         </FadeInUp>
 
         <div className="mt-10 lg:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((f, i) => {
-            const Left = f.left;
-            const Right = f.right;
+          {t.features.items.map((f, i) => {
+            const Left = featureIcons[i].left;
+            const Right = featureIcons[i].right;
 
             return (
               <FadeInUp key={f.title} delay={i * 0.1}>

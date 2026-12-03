@@ -3,8 +3,11 @@
 import FadeInUp from "@/app/components/animations/FadeInUp";
 import GlowButton from "@/app/components/GlowButton";
 import { Rocket, ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 export default function FinalCta() {
+  const { t } = useLanguage();
+
   return (
     <section className="section-glow overflow-hidden py-16 lg:py-24">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
@@ -13,21 +16,21 @@ export default function FinalCta() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
                 <Rocket className="h-3.5 w-3.5" />
-                OPPORTUNITY
+                {t.partners.finalCta.badge}
               </div>
             </div>
             <div>
               <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
                 <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                  Ready to{" "}
-                  <span className="font-serif-italic">Start Earning</span> ?
+                  {t.partners.finalCta.titlePrefix}{" "}
+                  <span className="font-serif-italic">
+                    {t.partners.finalCta.titleHighlight}
+                  </span>{" "}
+                  {t.partners.finalCta.titleSuffix}
                 </span>
               </h2>
             </div>
-            <p>
-              Don't miss the chance to become an Agentcollab affiliate and grow
-              your income with a platform trusted by thousands of users.
-            </p>
+            <p>{t.partners.finalCta.subtitle}</p>
           </FadeInUp>
           <FadeInUp delay={0.2} className="mt-6">
             <GlowButton
@@ -35,7 +38,7 @@ export default function FinalCta() {
               href="https://ai.cibot-sandbox.byte.vn/app/affiliate/register"
               endIcon={<ArrowUpRight size={18} />}
             >
-              Join Now
+              {t.partners.finalCta.cta}
             </GlowButton>
           </FadeInUp>
         </div>

@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import FadeInUp from "./animations/FadeInUp";
+import { useLanguage } from "@/app/i18n/LanguageContext";
 import {
   Route,
   Search,
@@ -472,60 +473,45 @@ function OptimizationVisual() {
   );
 }
 
-const steps = [
-  {
-    no: "Step 1",
-    visual: <ConsultationVisual />,
-    title: "Smart Analyzing",
-    desc: "We assess your needs and identify AI solutions to streamline workflows and improve efficiency.",
-  },
-  {
-    no: "Step 2",
-    visual: <DevelopmentVisual />,
-    title: "AI Development",
-    desc: "Our team builds intelligent automation systems tailored to your business processes.",
-  },
-  {
-    no: "Step 3",
-    visual: <IntegrationVisual />,
-    title: "Seamless Integration",
-    desc: "We smoothly integrate AI solutions into your existing infrastructure with minimal disruption.",
-  },
-  {
-    no: "Step 4",
-    visual: <OptimizationVisual />,
-    title: "Continuous Optimization",
-    desc: "We refine performance, analyze insights, and enhance automation for long-term growth.",
-  },
+const stepVisuals = [
+  <ConsultationVisual key="step-1" />,
+  <DevelopmentVisual key="step-2" />,
+  <IntegrationVisual key="step-3" />,
+  <OptimizationVisual key="step-4" />,
 ];
 
 export default function Process() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="process"
       className="section-glow overflow-hidden py-16 lg:py-24"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
-        <FadeInUp className="max-w-xl mx-auto text-center flex flex-col gap-2.5">
+        <FadeInUp className="max-w-3xl mx-auto text-center flex flex-col gap-2.5">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <Route className="h-3.5 w-3.5" />
-              PROCESS
+              {t.process.badge}
             </div>
           </div>
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                Our <span className="font-serif-italic">Simple & Smart</span>{" "}
-                Process
+                {t.process.titlePrefix}{" "}
+                <span className="font-serif-italic">
+                  {t.process.titleHighlight}
+                </span>
+                {t.process.titleSuffix ? ` ${t.process.titleSuffix}` : ""}
               </span>
             </h2>
           </div>
-          <p>Build your AI agent system in 4 simple steps</p>
+          <p>{t.process.subtitle}</p>
         </FadeInUp>
         <div className="mt-10 lg:mt-14 w-full max-w-[1000px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {steps.map((step, index) => (
+            {t.process.steps.map((step, index) => (
               <div
                 key={step.no}
                 className="p-5 lg:p-8 bg-[#04070d] rounded-2xl border border-[rgba(216,231,242,0.07)] shadow-[rgba(207,231,255,0.2)_0px_2px_1px_0px_inset]"
@@ -546,7 +532,7 @@ export default function Process() {
                 {/* Visual */}
                 <div className="mt-8 h-[180px]">
                   <FadeInUp delay={index * 0.15} className="h-full w-full">
-                    {step.visual}
+                    {stepVisuals[index]}
                   </FadeInUp>
                 </div>
               </div>

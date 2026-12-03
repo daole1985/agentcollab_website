@@ -3,28 +3,11 @@
 import Image from "next/image";
 import { FadeInUp } from "./FadeInUp";
 import { GitCompare, X, Check, Layers } from "lucide-react";
-
-const traditional = [
-  "Answer-only chatbots",
-  "Fragmented customer journeys",
-  "Disconnected team tools",
-  "Complex technical setup",
-  "No actions beyond conversations",
-  "Generic AI responses",
-  "Limited business insights",
-];
-
-const aiPlatform = [
-  "Autonomous AI agents",
-  "Unified omnichannel experiences",
-  "One platform for every team",
-  "Fast no-code deployment",
-  "Action-driven workflows",
-  "Knowledge-powered responses",
-  "Real-time business insights",
-];
+import { useLanguage } from "@/app/i18n/LanguageContext";
 
 export default function WhyChooseUs() {
+  const { t } = useLanguage();
+
   return (
     <section className="section-glow overflow-hidden py-16 lg:py-24">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 relative z-10">
@@ -32,18 +15,21 @@ export default function WhyChooseUs() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(216,231,242,0.07)] px-4 py-1.5 text-xs font-medium uppercase tracking-wider backdrop-blur-xl">
               <GitCompare className="h-3.5 w-3.5" />
-              COMPARISON
+              {t.whyChooseUs.badge}
             </div>
           </div>
           <div>
             <h2 className="text-3xl md:text-[44px] leading-[1.25] font-medium">
               <span className="inline-block px-3 bg-[linear-gradient(138deg,#d5dbe6_51.657657657657666%,#04070d_166%)] bg-clip-text text-transparent">
-                Why Choose <span className="font-serif-italic">Us</span> Over
-                Others
+                {t.whyChooseUs.titlePrefix}{" "}
+                <span className="font-serif-italic">
+                  {t.whyChooseUs.titleHighlight}
+                </span>{" "}
+                {t.whyChooseUs.titleSuffix}
               </span>
             </h2>
           </div>
-          <p>See how we compare against others in performance, growth</p>
+          <p>{t.whyChooseUs.subtitle}</p>
         </FadeInUp>
         <div className="mt-10 lg:mt-14 grid md:grid-cols-2 gap-6">
           <FadeInUp className="flex flex-col gap-5">
@@ -72,13 +58,16 @@ export default function WhyChooseUs() {
             <div className="relative h-full p-6 bg-[#04070d] rounded-2xl border border-solid border-[rgba(216,231,242,0.07)] shadow-[rgba(207,231,255,0.2)_0px_2px_1px_0px_inset] overflow-hidden">
               <div className="absolute inset-0 transition-opacity duration-300 pointer-events-none select-none bg-[radial-gradient(50%_50%_at_93.7%_8.1%,rgba(184,199,217,0.5)_0%,rgba(4,7,13,0)_100%)] group-hover:opacity-30 opacity-30"></div>
               <ul className="space-y-3 md:space-y-4 opacity-70">
-                {aiPlatform.map((t, i) => (
-                  <li key={t} className="relative flex flex-col gap-3 md:gap-4">
+                {t.whyChooseUs.aiPlatform.map((item, i) => (
+                  <li
+                    key={item}
+                    className="relative flex flex-col gap-3 md:gap-4"
+                  >
                     <div className="flex items-center gap-3">
                       <Check size={16} color="#03a9f4" />
-                      <span className="text-white">{t}</span>
+                      <span className="text-white">{item}</span>
                     </div>
-                    {i !== traditional.length - 1 && (
+                    {i !== t.whyChooseUs.aiPlatform.length - 1 && (
                       <span className="block w-full h-[1px] bg-[linear-gradient(90deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.15)_50%,rgba(255,255,255,0)_100%)]" />
                     )}
                   </li>
@@ -90,18 +79,21 @@ export default function WhyChooseUs() {
             <div className="w-full h-10 flex items-center justify-center gap-2">
               <Layers size={24} />
               <span className="pr-1 font-serif-italic text-2xl font-medium text-gradient-section">
-                Others
+                {t.whyChooseUs.othersLabel}
               </span>
             </div>
             <div className="h-full p-6 bg-[#04070d] rounded-2xl border border-solid border-[rgba(216,231,242,0.07)] shadow-[rgba(207,231,255,0.2)_0px_2px_1px_0px_inset] overflow-hidden">
               <ul className="space-y-3 md:space-y-4 opacity-70">
-                {traditional.map((t, i) => (
-                  <li key={t} className="relative flex flex-col gap-3 md:gap-4">
+                {t.whyChooseUs.traditional.map((item, i) => (
+                  <li
+                    key={item}
+                    className="relative flex flex-col gap-3 md:gap-4"
+                  >
                     <div className="flex items-center gap-3">
                       <X size={16} />
-                      <span>{t}</span>
+                      <span>{item}</span>
                     </div>
-                    {i !== traditional.length - 1 && (
+                    {i !== t.whyChooseUs.traditional.length - 1 && (
                       <span className="block w-full h-[1px] bg-[linear-gradient(90deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.15)_50%,rgba(255,255,255,0)_100%)]" />
                     )}
                   </li>
